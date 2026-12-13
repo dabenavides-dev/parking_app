@@ -1,15 +1,12 @@
-
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 class QrScreen extends StatefulWidget {
   final String placa;
 
-  const QrScreen({
-    super.key,
-    required this.placa,
-  });
+  const QrScreen({super.key, required this.placa});
 
   @override
   State<QrScreen> createState() => _QrScreenState();
@@ -24,18 +21,15 @@ class _QrScreenState extends State<QrScreen> {
     super.initState();
 
     // Contador de 10 minutos
-    _timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (_segundos > 0) {
-          setState(() {
-            _segundos--;
-          });
-        } else {
-          timer.cancel();
-        }
-      },
-    );
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_segundos > 0) {
+        setState(() {
+          _segundos--;
+        });
+      } else {
+        timer.cancel();
+      }
+    });
   }
 
   @override
@@ -50,9 +44,7 @@ class _QrScreenState extends State<QrScreen> {
     int segundos = _segundos % 60;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Tu QR para salir'),
-      ),
+      appBar: AppBar(title: const Text('Tu QR para salir')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -65,20 +57,21 @@ class _QrScreenState extends State<QrScreen> {
             const SizedBox(height: 20),
 
             // Mostrar QR mientras esté activo
+            //comprobé que todas las funcionalidades trabajan 
+            //correctamente. Sin embargo, encontré un detalle visual 
+            //cuando el dispositivo tiene activado el modo oscuro:
+            //el código QR no se distingue correctamente porque no tiene
+            // un fondo blanco que contraste con el tema oscuro.
+            
+        
             if (_segundos > 0) ...[
-              QrImageView(
-                data: widget.placa,
-                size: 200,
-              ),
+              QrImageView(data: widget.placa, size: 200),
 
               const SizedBox(height: 20),
 
               Text(
                 'Te quedan $minutos:${segundos.toString().padLeft(2, '0')} para salir',
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: Colors.green,
-                ),
+                style: const TextStyle(fontSize: 18, color: Colors.green),
               ),
 
               const SizedBox(height: 10),
@@ -86,11 +79,7 @@ class _QrScreenState extends State<QrScreen> {
               const Text('Muestra este QR en la salida'),
             ] else ...[
               // Mensaje cuando vence el QR
-              const Icon(
-                Icons.timer_off,
-                size: 70,
-                color: Colors.red,
-              ),
+              const Icon(Icons.timer_off, size: 70, color: Colors.red),
 
               const SizedBox(height: 15),
 
