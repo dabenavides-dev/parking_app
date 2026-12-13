@@ -6,7 +6,8 @@ class Vehiculo {
 
   Vehiculo({required this.placa, required this.horaEntrada, this.pagado = false});
 
-  //  Map<String, dynamic> toJson() {
+  // Para guardar en el celular lo convertimos a Map
+  Map<String, dynamic> toJson() {
     return {'placa': placa, 'horaEntrada': horaEntrada, 'pagado': pagado};
   }
 
