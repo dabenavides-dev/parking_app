@@ -65,7 +65,29 @@ class _QrScreenState extends State<QrScreen> {
             
         
             if (_segundos > 0) ...[
-              QrImageView(data: widget.placa, size: 200),
+              
+Container(
+  padding: const EdgeInsets.all(12),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(12),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black26,
+        blurRadius: 8,
+        offset: Offset(0, 3),
+      ),
+    ],
+  ),
+  child: QrImageView(
+    data: widget.placa,
+    size: 200,
+    backgroundColor: Colors.white,
+    foregroundColor: Colors.black,
+    gapless: true,
+  ),
+),
+
 
               const SizedBox(height: 20),
 
